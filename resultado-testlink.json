@@ -1,0 +1,32 @@
+{
+  "projeto": "Inclusão de Usuários 261204164145",
+  "id_projeto": 1,
+  "id_suite": 2,
+  "plano": "Aceitação",
+  "id_plano": 3,
+  "build": "Referencia-1.0",
+  "id_build": 1,
+  "casos": [
+    {
+      "caso_testlink": "QA261204164145-1",
+      "titulo": "[CA04 - Teste 2] Rejeitar duplicado com caixa diferente",
+      "id_execucao": "1",
+      "status": "p",
+      "observado": "Primeira requisição HTTP 201 (ID 1); segunda HTTP 409; banco preservou apenas a linha original."
+    },
+    {
+      "caso_testlink": "QA261204164145-2",
+      "titulo": "[CA06 - Teste 1] Confirmar gravação e devolver identificador",
+      "id_execucao": "2",
+      "status": "p",
+      "observado": "HTTP 201; confirmação e linha no banco com ID 1; nome salvo como Ana."
+    },
+    {
+      "caso_testlink": "QA261204164145-3",
+      "titulo": "[CA07 - Teste 1] Rejeitar senha inválida sem gravar",
+      "id_execucao": "3",
+      "status": "p",
+      "observado": "HTTP 400; mensagem de senha exibida; zero linhas antes e depois."
+    }
+  ]
+}
