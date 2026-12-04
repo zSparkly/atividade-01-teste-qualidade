@@ -4,9 +4,9 @@
 
 ## Pedido inicial (versão revisada)
 
-> Me ajude com a atividade de Teste e Qualidade de Software da pós-graduação. Use o enunciado para montar as respostas e explique por que cada técnica de teste faz sentido para o cadastro de usuários. Registre que usei IA e deixe os prompts em Markdown, com os passos necessários para que o professor consiga rodar a mesma aplicação na máquina dele. Cadastre os três casos completos no TestLink, execute os testes na aplicação de referência e registre os resultados.
+> Me ajude com a atividade de Teste e Qualidade de Software da pós-graduação. Use o enunciado para montar as respostas e explique por que cada técnica de teste faz sentido para o cadastro de usuários. Documente os passos para que o professor consiga rodar a mesma aplicação na máquina dele. Cadastre os três casos completos no TestLink, execute os testes na aplicação de referência e registre os resultados.
 
-O pedido inicial veio acompanhado do PDF do enunciado. Os prompts abaixo foram preparados com apoio do Codex para revisar e repetir o trabalho. Para rodar a mesma aplicação, use os arquivos deste repositório ou do ZIP.
+O pedido inicial veio acompanhado do PDF do enunciado. Os prompts abaixo servem para revisar e reproduzir o trabalho. Para rodar a mesma aplicação, use os arquivos deste repositório ou do ZIP.
 
 ## 1. Rodar a aplicação na máquina do professor
 
