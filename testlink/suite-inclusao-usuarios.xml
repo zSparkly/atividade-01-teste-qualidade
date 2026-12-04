@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite id="2" name="Inclusão de Usuários" >
+<node_order><![CDATA[0]]></node_order>
+<details><![CDATA[Casos completos da Atividade Avaliativa 01.]]></details> 
+
+<testcase internalid="4" name="[CA04 - Teste 2] Rejeitar duplicado com caixa diferente">
+	<node_order><![CDATA[0]]></node_order>
+	<externalid><![CDATA[1]]></externalid>
+	<fullexternalid><![CDATA[QA261204164145-1]]></fullexternalid>
+	<version><![CDATA[1]]></version>
+	<summary><![CDATA[Verificar unicidade sem distinção de caixa.]]></summary>
+	<preconditions><![CDATA[Aplicação local em http://127.0.0.1:8765, banco SQLite novo por caso. Entrar com operador / Operador123, abrir Inclusão Usuários e verificar Nome, E-mail e Senha.]]></preconditions>
+	<execution_type><![CDATA[2]]></execution_type>
+	<importance><![CDATA[3]]></importance>
+	<estimated_exec_duration></estimated_exec_duration>
+	<status>1</status>
+	<is_open>1</is_open>
+	<active>1</active>
+<steps>
+<step>
+	<step_number><![CDATA[1]]></step_number>
+	<actions><![CDATA[Cadastrar Ana Souza, usuario@empresa.com, Abcd1234.]]></actions>
+	<expectedresults><![CDATA[HTTP 201, confirmação e ID.]]></expectedresults>
+	<execution_type><![CDATA[2]]></execution_type>
+</step>
+
+<step>
+	<step_number><![CDATA[2]]></step_number>
+	<actions><![CDATA[Abrir Novo cadastro e cadastrar Bruno Lima, USUARIO@EMPRESA.COM, Abcd1234.]]></actions>
+	<expectedresults><![CDATA[HTTP 409 e E-mail já cadastrado. Sem novo ID.]]></expectedresults>
+	<execution_type><![CDATA[2]]></execution_type>
+</step>
+
+<step>
+	<step_number><![CDATA[3]]></step_number>
+	<actions><![CDATA[Consultar com python verificar_banco.py <arquivo SQLite>.]]></actions>
+	<expectedresults><![CDATA[Somente a linha original, com o mesmo ID.]]></expectedresults>
+	<execution_type><![CDATA[2]]></execution_type>
+</step>
+</steps>
+<platforms/>
+
+</testcase>
+
+<testcase internalid="9" name="[CA06 - Teste 1] Confirmar gravação e devolver identificador">
+	<node_order><![CDATA[0]]></node_order>
+	<externalid><![CDATA[2]]></externalid>
+	<fullexternalid><![CDATA[QA261204164145-2]]></fullexternalid>
+	<version><![CDATA[1]]></version>
+	<summary><![CDATA[Conferir a correspondência entre sucesso e persistência.]]></summary>
+	<preconditions><![CDATA[Aplicação local em http://127.0.0.1:8765, banco SQLite novo por caso. Entrar com operador / Operador123, abrir Inclusão Usuários e verificar Nome, E-mail e Senha.]]></preconditions>
+	<execution_type><![CDATA[2]]></execution_type>
+	<importance><![CDATA[3]]></importance>
+	<estimated_exec_duration></estimated_exec_duration>
+	<status>1</status>
+	<is_open>1</is_open>
+	<active>1</active>
+<steps>
+<step>
+	<step_number><![CDATA[1]]></step_number>
+	<actions><![CDATA[Cadastrar nome ' Ana ', ana@empresa.com, Abcd1234.]]></actions>
+	<expectedresults><![CDATA[HTTP 201, confirmação e ID inteiro positivo.]]></expectedresults>
+	<execution_type><![CDATA[2]]></execution_type>
+</step>
+
+<step>
+	<step_number><![CDATA[2]]></step_number>
+	<actions><![CDATA[Consultar com python verificar_banco.py <arquivo SQLite>.]]></actions>
+	<expectedresults><![CDATA[Uma linha com ID retornado, nome Ana e e-mail ana@empresa.com.]]></expectedresults>
+	<execution_type><![CDATA[2]]></execution_type>
+</step>
+</steps>
+<platforms/>
+
+</testcase>
+
+<testcase internalid="13" name="[CA07 - Teste 1] Rejeitar senha inválida sem gravar">
+	<node_order><![CDATA[0]]></node_order>
+	<externalid><![CDATA[3]]></externalid>
+	<fullexternalid><![CDATA[QA261204164145-3]]></fullexternalid>
+	<version><![CDATA[1]]></version>
+	<summary><![CDATA[Conferir a ausência de gravação após rejeição.]]></summary>
+	<preconditions><![CDATA[Aplicação local em http://127.0.0.1:8765, banco SQLite novo por caso. Entrar com operador / Operador123, abrir Inclusão Usuários e verificar Nome, E-mail e Senha.]]></preconditions>
+	<execution_type><![CDATA[2]]></execution_type>
+	<importance><![CDATA[3]]></importance>
+	<estimated_exec_duration></estimated_exec_duration>
+	<status>1</status>
+	<is_open>1</is_open>
+	<active>1</active>
+<steps>
+<step>
+	<step_number><![CDATA[1]]></step_number>
+	<actions><![CDATA[Consultar com python verificar_banco.py <arquivo SQLite>.]]></actions>
+	<expectedresults><![CDATA[Zero linhas.]]></expectedresults>
+	<execution_type><![CDATA[2]]></execution_type>
+</step>
+
+<step>
+	<step_number><![CDATA[2]]></step_number>
+	<actions><![CDATA[Cadastrar Ana Souza, ana@empresa.com, Abc1234.]]></actions>
+	<expectedresults><![CDATA[HTTP 400, mensagem da regra de senha (8 caracteres, letra e número), sem confirmação nem ID.]]></expectedresults>
+	<execution_type><![CDATA[2]]></execution_type>
+</step>
+
+<step>
+	<step_number><![CDATA[3]]></step_number>
+	<actions><![CDATA[Repetir a consulta ao banco.]]></actions>
+	<expectedresults><![CDATA[Zero linhas.]]></expectedresults>
+	<execution_type><![CDATA[2]]></execution_type>
+</step>
+</steps>
+<platforms/>
+
+</testcase>
+</testsuite>

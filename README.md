@@ -8,7 +8,9 @@ A aplicação de referência acompanha a Atividade Avaliativa 01 da UNIPÊ. Use 
 - [Respostas em Markdown](ATIVIDADE.md) · versão para leitura no GitHub
 - [Declaração de uso do Codex e prompts](PROMPTS.md) · pedido original e instruções para reprodução
 - [Casos e passos executáveis](executar_casos.py) · CA04, CA06 e CA07
-- [Evidência do TestLink](resultado-testlink.json) · três casos aprovados, com os IDs de execução
+- [Suíte exportada do TestLink em XML](testlink/suite-inclusao-usuarios.xml) · três casos com pré-condições, passos e resultados esperados, para importação em outra instância
+- [Matriz de execução exportada do TestLink em XLS](testlink/resultado-execucao.xls) · resultados do plano Aceitação, build Referencia-1.0
+- [Evidência do TestLink em JSON](resultado-testlink.json) · três casos aprovados, com os IDs de execução
 - [Resultado HTTP e verificação da persistência](resultado-http.json) · resultado observado na aplicação local
 
 ## Abrir a aplicação
@@ -41,4 +43,5 @@ python publicar_testlink.py
 O script cria um projeto com sufixo de data e hora, publica os resultados produzidos pelo executor e consulta a última execução de cada caso. Na interface do TestLink, selecione o projeto informado no JSON, o plano **Aceitação** e o build **Referencia-1.0** para consultar as execuções. Os JSONs fornecidos guardam a evidência original. Ao repetir a execução, os scripts os substituem.
 
 A execução original usou o TestLink 1.9.20 da ramificação `testlink_1_9_20_fixed`, PHP 8.4.16 e MySQL 8.4.13. Na cópia local do TestLink, foi necessário corrigir o erro de digitação `(arrya)` para `(array)` em `lib/api/xmlrpc/v1/xmlrpc.class.php`. Essa correção está documentada no projeto oficial. [TestLink](https://github.com/TestLinkOpenSourceTRMS/testlink-code/tree/testlink_1_9_20_fixed) · [Correção XML-RPC](https://github.com/TestLinkOpenSourceTRMS/testlink-code/pull/407)
+
 

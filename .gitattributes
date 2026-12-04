@@ -1,1 +1,4 @@
 *.pdf binary
+
+*.xls binary
+testlink/*.xml -text
