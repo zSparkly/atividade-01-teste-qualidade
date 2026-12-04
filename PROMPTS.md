@@ -6,44 +6,28 @@
 
 > faça meu trabalho da pós graduação, fale que eu utilizei IA e faça os prompts de força inteligente pra demonstrar que eu tenho conhecimento da matéria, mas faça os prompts de forma que se ele fizer na máquina dele ele consiga recriar a mesma aplicação. utilize o testlink pra fazer os testes de caso de uso conforme pedido
 
-O pedido veio acompanhado do PDF com a história, os sete critérios de aceitação e as cinco questões. Os prompts abaixo foram preparados durante o trabalho para reprodução e revisão. Para obter os mesmos arquivos e o mesmo comportamento, forneça também o ZIP da entrega. Uma geração independente a partir dos requisitos pode produzir uma implementação diferente.
+Enviei esse pedido com o PDF do enunciado. Os prompts abaixo foram preparados com apoio do Codex para revisar e repetir o trabalho. Para rodar a mesma aplicação, use os arquivos deste repositório ou do ZIP.
 
-## Prompt 1 · Reproduzir a aplicação entregue
+## 1. Rodar a aplicação na máquina do professor
 
-```text
-Use o ZIP desta atividade e o PDF do enunciado como entradas. Extraia o ZIP em uma pasta nova. Identifique app.py, verificar_banco.py, executar_casos.py e o README. Preserve o código para manter esta mesma implementação. Use Python 3.12 e SQLite da biblioteca padrão. Na pasta extraída, execute python app.py --db reproducao.sqlite3 e acesse http://127.0.0.1:8765. Entre com operador / Operador123 e abra Inclusão Usuários. Confirme a exibição de Nome, E-mail e Senha.
+> Quero que você me ajude a rodar o mesmo cadastro de usuários que está na entrega. Use os arquivos do ZIP ou do GitHub e siga o README. Com o Python 3.12, rode `python app.py --db reproducao.sqlite3`, abra `http://127.0.0.1:8765` e entre com `operador` e senha `Operador123`. Abra o menu **Inclusão Usuários** e veja se aparecem os campos Nome, E-mail e Senha.
+>
+> Confira no código como as regras do PDF foram implementadas. Quero entender principalmente como o sistema conta os caracteres do nome depois de tirar os espaços das pontas, compara e-mails sem diferenciar maiúsculas de minúsculas e verifica a senha. Use o código que já está na entrega, porque é essa versão que quero reproduzir.
 
-Audite o contrato contra o código. O login define uma sessão local. GET /usuarios/novo abre o formulário após login. POST /usuarios/novo recebe nome, email e senha. Ausência ou espaços isolados geram HTTP 400 com mensagem do campo. Nome é aparado e exige três caracteres. E-mail exige parte local, @ e domínio com segmentos não vazios separados por ponto. Senha exige oito caracteres, uma letra e um dígito. Compare os e-mails usando casefold e garanta unicidade no banco. Duplicidade gera HTTP 409. Sucesso gera HTTP 201 com confirmação e ID persistido. As falhas de validação preservam o estado do banco. Explique a diferença entre controlar a mensagem e verificar a gravação, usando exemplos de entradas e saídas desta implementação.
-```
+## 2. Conferir se pensei nos cenários certos
 
-## Prompt 2 · Revisar técnicas de teste e análise de risco
+> Leia os critérios CA01 a CA07 no PDF e confira minha tabela em `ATIVIDADE.md`. Veja se tem pelo menos dois cenários por critério e se os exemplos escolhidos fazem sentido: campo ausente e campo só com espaços, nome com 2, 3 e 4 caracteres úteis e senha com 7, 8 e 9 caracteres, mantendo letra e número.
+>
+> Na tabela de decisão, confira se fica claro quando o sistema deve salvar, retornar um ID ou mostrar um erro. Se encontrar algum cenário sem critério associado ou alguma regra que o PDF deixa em aberto, aponte onde está o problema e explique como eu poderia melhorar.
 
-```text
-Leia a história de inclusão de usuários e CA01–CA07 no PDF. Confronte cada linha da matriz em ATIVIDADE.md com esses critérios. Para presença, formato e duplicidade, declare a partição representada pelo dado. Para limites, justifique as fronteiras 2/3/4 para nome após trim e 7/8/9 para senha com letra e número. Construa uma tabela de decisão com validade dos dados, existência do e-mail, gravação, mensagem e ID. Explique por que a existência do e-mail é irrelevante quando os dados já são inválidos. Relacione CA04, CA06 e CA07 à probabilidade de ocorrência e ao impacto sobre integridade, caminho principal e efeitos colaterais. Trate a falha relatada no PDF como observação do enunciado. Compare com a execução real na aplicação de referência somente se houver evidência.
-```
+## 3. Repetir os testes e conferir no TestLink
 
-## Prompt 3 · Reexecutar e conferir no TestLink
+> Quero repetir os três casos completos usando os scripts da entrega. Com a porta 8765 livre, rode `python executar_casos.py`. No primeiro caso, cadastre o e-mail em minúsculas e tente cadastrar o mesmo endereço em maiúsculas. Confira se ficou só o primeiro registro no banco. No segundo, compare o ID da confirmação com o ID salvo. No terceiro, use a senha `Abc1234` e confira a mensagem de erro e o banco vazio.
+>
+> Depois, siga o README para registrar os resultados com `python publicar_testlink.py` em uma instância TestLink 1.9.20. Use a URL e a chave dessa instância pelas variáveis de ambiente. Confira os IDs das execuções e guarde o resultado. Se algum teste falhar ou o TestLink estiver indisponível, registre o que aconteceu. Os arquivos na pasta `testlink/` são a suíte XML e a matriz XLS exportadas da execução original.
 
-```text
-Use o README e os três casos de executar_casos.py da entrega. Feche a instância da aplicação na porta 8765 antes da execução automatizada. Execute os casos com bancos descartáveis e capture os códigos HTTP, mensagens, IDs e linhas persistidas. Para o caso de caixa variante, semeie a base pelo primeiro cadastro e verifique que o segundo tem 409 e preserva exatamente a linha original. Para o caso positivo, confirme que o ID mostrado identifica a linha gravada. Para senha de sete caracteres, confirme mensagem e zero linhas antes e depois.
+## 4. Revisar a entrega com os slides da aula
 
-Em uma instância TestLink 1.9.20, configure projeto e plano novos, cadastre a suíte com os passos e resultados esperados, vincule a versão 1 dos três casos a um build e publique os resultados reais. Use URL e chave da instância por variáveis de ambiente. Leia o último resultado de cada caso pela API e registre os identificadores de execução. Se o TestLink estiver indisponível, conserve o resultado HTTP separado e informe o erro observado na integração.
-```
-
-## Prompt 4 · Revisar com o material da disciplina
-
-### Papel
-
-Atue como analista de testes revisando uma atividade acadêmica de QA.
-
-### Contexto e entradas
-
-Use o enunciado da Atividade Avaliativa 01, os oito PDFs de aula e os arquivos ATIVIDADE.md, resultado-http.json e resultado-testlink.json. Use as aulas como referência metodológica e use o enunciado para determinar o escopo da avaliação.
-
-### Objetivo e diretrizes
-
-Verifique a adequação das cinco respostas. Na estratégia, diferencie tipos e níveis de teste e inclua critérios de entrada e saída. Na modelagem, explicite partições e use três pontos por fronteira. Na tabela de decisão, associe cada combinação de condições às ações e aos cenários. Nos casos concretos, fixe dados, pré-condições e resultados por passo. Na análise de risco, considere impacto e probabilidade. No relato de defeito, informe critério violado, reprodução, comportamento observado no enunciado, comportamento esperado e severidade.
-
-### Saída e critérios de qualidade
-
-Gere uma versão revisada das cinco respostas com rastreabilidade até CA01–CA07. Confira a contagem da matriz e dos resultados, preserve IDs validados no TestLink e identifique quais cenários permanecem a executar. Atribua à aplicação de referência somente as observações sustentadas pelos registros. Mantenha o pedido original e identifique este prompt como roteiro de revisão elaborado durante o trabalho.
+> Dá uma olhada nas minhas cinco respostas como se você estivesse revisando a atividade comigo. Use os slides para conferir o método e o PDF da atividade para conferir o que o professor pediu. Quero saber se expliquei bem o que entra no escopo e se consegui mostrar a diferença entre repetir um teste depois de corrigir um defeito e testar outros fluxos que a mudança pode ter afetado.
+>
+> Veja também se alguém consegue seguir os três casos só com os dados e passos que escrevi. Na questão do e-mail duplicado, confira se expliquei por que o defeito tem impacto alto e se ficou claro que o problema foi relatado no enunciado. Compare com o que aconteceu na aplicação de referência usando `resultado-http.json` e `resultado-testlink.json`. Aponte qualquer afirmação que esses arquivos não sustentem.
