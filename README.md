@@ -6,7 +6,7 @@ A aplicação de referência acompanha a Atividade Avaliativa 01 da UNIPÊ. Use 
 
 - [Relatório em PDF](atividade-01-daniel-moura.pdf) · cinco questões respondidas
 - [Respostas em Markdown](ATIVIDADE.md) · versão para leitura no GitHub
-- [Declaração de uso do Codex e prompts](PROMPTS.md) · pedido original e instruções para reprodução
+- [Declaração de uso do Codex e prompts](PROMPTS.md) · pedido inicial revisado e instruções para reprodução
 - [Casos e passos executáveis](executar_casos.py) · CA04, CA06 e CA07
 - [Suíte exportada do TestLink em XML](testlink/suite-inclusao-usuarios.xml) · três casos com pré-condições, passos e resultados esperados, para importação em outra instância
 - [Matriz de execução exportada do TestLink em XLS](testlink/resultado-execucao.xls) · resultados do plano Aceitação, build Referencia-1.0

@@ -103,7 +103,7 @@ A prioridade combina impacto e probabilidade de exposição. Variações de caix
 **d) Severidade alta e prioridade alta.** A duplicidade compromete a integridade da identidade e pode afetar login e recuperação caso esses fluxos comparem e-mails sem distinção de caixa. A variação é fácil de ocorrer e os registros duplicados podem exigir saneamento. Após a correção no sistema afetado, repetir CA04 - Teste 2 para confirmar a correção e executar CA06 - Teste 1 para verificar que e-mails inéditos continuam sendo aceitos.
 ## Registro de uso de IA
 
-Utilizei **OpenAI Codex** para apoiar a elaboração das respostas, a modelagem dos cenários, a criação da aplicação de referência e a preparação das verificações. O pedido original e os prompts preparados para reproduzir e revisar o trabalho estão em [PROMPTS.md](PROMPTS.md). O defeito da questão 5 é o comportamento relatado pelo enunciado. O teste da aplicação de referência verifica a rejeição desse duplicado.
+Utilizei **OpenAI Codex** para apoiar a elaboração das respostas, a modelagem dos cenários, a criação da aplicação de referência e a preparação das verificações. O pedido inicial, com redação revisada, e os prompts preparados para reproduzir e revisar o trabalho estão em [PROMPTS.md](PROMPTS.md). O defeito da questão 5 é o comportamento relatado pelo enunciado. O teste da aplicação de referência verifica a rejeição desse duplicado.
 
 ## Evidência de execução · TestLink
 
