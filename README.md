@@ -2,7 +2,7 @@
 
 - [Relatório em PDF](atividade-01-daniel-moura.pdf) com as cinco questões respondidas.
 - [Declaração de uso de IA e prompts](PROMPTS.md).
-- [TestLink](testlink/) com a [suíte em XML](testlink/suite-inclusao-usuarios.xml) e a [matriz de execução em XLS](testlink/resultado-execucao.xls). Os três casos foram aprovados. [Ver os prints da matriz e dos três casos](testlink/prints/).
+- [TestLink](testlink/) com a [suíte em XML](testlink/suite-inclusao-usuarios.xml) e a [matriz de execução em XLS](testlink/resultado-execucao.xls). Os três casos foram aprovados. [Ver o relatório de impressão dos três casos em PDF](testlink/relatorio-execucao-testlink.pdf).
 
 ## Reproduzir a aplicação e os testes
 
